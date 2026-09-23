@@ -7,7 +7,7 @@ import studentImg from '../../imports/shutterstock_2553528401.webp';
 import heroBannerImg from '../../imports/banner1.webp';
 import { getLatestCtaSource, trackCTAIntent, trackQrModalEngaged, trackQrModalOpen } from '../analytics';
 
-const WEIXIN_URL = 'https://work.weixin.qq.com/ca/cawcdefad5934f25ca';
+const WEIXIN_URL = 'https://work.weixin.qq.com/ca/cawcde13ce4f06e70b';
 const WEIXIN_ID = 'Mentorx01';
 const HERO_IMG = heroBannerImg;
 const CANVAS = '#F6FAF8';
@@ -205,12 +205,6 @@ function WeChatModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
         <div className="px-7 py-6 text-center">
           <div className="inline-flex items-center justify-center mb-5">
             <QRCodeSVG size={190} />
-          </div>
-          <div className="flex items-center justify-center gap-2 mb-0">
-            <span className="text-gray-400 text-[12px]">微信号</span>
-            <span className="font-semibold text-gray-900 text-[13px] bg-gray-100 px-3 py-1 rounded-full tracking-wide">
-              {WEIXIN_ID}
-            </span>
           </div>
         </div>
 
@@ -1526,29 +1520,38 @@ function FloatingCTA({ onCTA }: { onCTA: () => void }) {
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
+  void onCTA;
+  const isEnglish = typeof window !== 'undefined' && window.location.pathname.startsWith('/en');
+
   return (
-    <button
-      onClick={onCTA}
-      className="hidden md:flex fixed right-5 bottom-8 z-40 flex-col items-center gap-1.5 transition-all duration-300"
+    <aside
+      className="hidden md:flex fixed right-5 bottom-8 z-40 transition-all duration-300"
       style={{
         opacity: show ? 1 : 0,
         pointerEvents: show ? 'auto' : 'none',
         transform: show ? 'translateY(0)' : 'translateY(8px)',
       }}
     >
-      <div
-        className="w-11 h-11 rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform"
-        style={{ background: '#00A870' }}
+      <a
+        href={WEIXIN_URL}
+        target="_blank"
+        rel="noreferrer"
+        data-cta-location="floating_qr"
+        data-cta-label="desktop_embedded_qr"
+        aria-label={isEnglish ? 'Scan MentorX WeChat QR code' : '扫码添加蔓藤教育顾问微信'}
+        className="group flex flex-col items-center rounded-2xl bg-white p-3 shadow-[0_18px_48px_rgba(16,35,29,0.16)] ring-1 ring-black/5 transition-transform hover:-translate-y-0.5"
       >
-        <MessageCircle size={18} color="white" />
-      </div>
-      <div
-        className="text-[10px] font-medium text-gray-600 bg-white px-2.5 py-1 rounded-full shadow-md border"
-        style={{ borderColor: 'rgba(0,0,0,0.08)' }}
-      >
-        联系蔓藤
-      </div>
-    </button>
+        <div className="mb-2 rounded-xl bg-white p-1.5 shadow-inner ring-1 ring-[#00A870]/15">
+          <QRCodeSVG size={86} />
+        </div>
+        <div className="text-[12px] font-semibold leading-none text-[#10231D]">
+          {isEnglish ? 'Scan to chat' : '扫码咨询'}
+        </div>
+        <div className="mt-1 text-[10px] leading-none text-gray-500">
+          {isEnglish ? 'Free plan' : '免费规划'}
+        </div>
+      </a>
+    </aside>
   );
 }
 

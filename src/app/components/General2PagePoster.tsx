@@ -5,7 +5,7 @@ import wechatQrImg from '../../imports/wechat-qr.svg';
 import heroVisualImg from '../../imports/general-2pageposter-hero.webp';
 import { getLatestCtaSource, trackCTAIntent, trackQrModalEngaged, trackQrModalOpen } from '../analytics';
 
-const WEIXIN_URL = 'https://work.weixin.qq.com/ca/cawcdefad5934f25ca';
+const WEIXIN_URL = 'https://work.weixin.qq.com/ca/cawcde13ce4f06e70b';
 const WEIXIN_ID = 'Mentorx01';
 const GREEN = '#00A870';
 const GREEN_DARK = '#0D2E1E';
@@ -173,12 +173,6 @@ function WeChatModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
         <div className="px-7 py-6 text-center">
           <div className="mb-5 inline-flex items-center justify-center">
             <QRCodeSVG size={190} />
-          </div>
-          <div className="mb-0 flex items-center justify-center gap-2">
-            <span className="text-[12px] text-gray-400">微信号</span>
-            <span className="rounded-full bg-gray-100 px-3 py-1 text-[13px] font-semibold tracking-wide text-gray-900">
-              {WEIXIN_ID}
-            </span>
           </div>
         </div>
 
